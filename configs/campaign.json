@@ -1,0 +1,39 @@
+{
+  "model_id": "nv_first_order_mean_corrected_n14_v1",
+  "hamiltonian_sha256": "3b6a8ac8d5faeb35836b019e48ef8afbfe156e4fd0cdaba6e800bd61d036f5e2",
+  "gates": {
+    "ZZZI": "ABC",
+    "ZZIZ": "ABD",
+    "ZIZZ": "ACD",
+    "ZZZZ": "ABCD",
+    "XZZI": "ABC",
+    "XZIZ": "ABD",
+    "XIZZ": "ACD",
+    "XZZZ": "ABCD"
+  },
+  "seed_first": 11,
+  "seed_last": 510,
+  "duration_us": 10,
+  "bins": 361,
+  "basis_vectors": 20,
+  "max_rabi_mhz": 0.75,
+  "bandwidth_min_mhz": 0.1,
+  "bandwidth_max_mhz": 3,
+  "max_eval_total": 50000,
+  "cma_population": 16,
+  "initialization_samples": 200,
+  "target_phase_rad": "pi/4",
+  "weights_by_order": {
+    "2": 0.2,
+    "3": 0.5,
+    "4": 0.7
+  },
+  "diagonality_weight": 1,
+  "objective_backend": "general",
+  "final_only_propagation": true,
+  "use_phase_unwrap": false,
+  "use_periodic_distance": false,
+  "use_fidelity_stop": false,
+  "raw_campaign_sha256": "bf430627c40c2d4bb849411baaab751adb50e11a7ee085fa3a25738b650386b4",
+  "public_archive_sha256": "cbece49db314369d96b5b1346cbe7e195f9f9ecba7e52667f817a740a76dd59b"
+}

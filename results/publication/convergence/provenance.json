@@ -1,0 +1,15 @@
+{
+  "raw_sha256": "bf430627c40c2d4bb849411baaab751adb50e11a7ee085fa3a25738b650386b4",
+  "scan_inputs": 8000,
+  "gate_seed_pairs": 4000,
+  "files": {
+    "xizz.npz": "e37381717c59e047289f352cb726c20e0cf1fe7319bab2a304e1c5003cce2acb",
+    "xziz.npz": "eec8fc999864b81e64278b2cc1673ca107435a337177c476b47747efa3b4814a",
+    "xzzi.npz": "49b260a2e9cdf8e80329842ead04778868ade28ead692e084482e7f0c5532366",
+    "xzzz.npz": "54c07d59384e5f8d4356aa567ea05f3ea873ecece7ee66d3a524f5b367eb2933",
+    "zizz.npz": "d81d2ef64642e0f1e79a23eadb5d6a93d483b7d12aa28b8d10232be3d569051d",
+    "zziz.npz": "b037dba2be03e11f38f7acdad781ad3e8eac47fa8c39efc2313860c35c60c388",
+    "zzzi.npz": "b08c0ae47dce1c014c195f63130ab24f5af8002cebef9b6c47e1f63ebd0792b5",
+    "zzzz.npz": "7a65a61f2894bc61b79826319a6f8471dcce1f0d20553b778e2b175e6922da15"
+  }
+}

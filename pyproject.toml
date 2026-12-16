@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssir-qoc"
+version = "1.0.1"
+description = "Support-selective interaction-resolved quantum optimal control"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+dependencies = ["numpy", "torch", "matplotlib", "scipy"]
+
+[project.urls]
+Repository = "https://github.com/BoraBaranBora/SSIR-QOC-native-multi-qubit-gate-generation"
+
+[project.optional-dependencies]
+optimization = ["quocs-lib==0.0.66"]
+test = ["pytest"]
+
+[project.scripts]
+ssir-qoc = "ssir_qoc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

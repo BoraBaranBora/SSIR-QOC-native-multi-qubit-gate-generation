@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.spl
+manuscript/main.pdf
+
+# Optimization runtime output
+QuOCS_Results/
+
+# Local settings
+.env
+.vscode/
+.idea/
+
+# Full local research dataset
+/data/raw/
+
+# Newly executed optimizations
+/runs/
+
+# Generated figure previews
+/figures/reproduced*/
+
+# SLURM runtime output
+/slurm_logs/
+/logs/
+
+# Local LaTeX products
+/manuscript/*Notes.bib
