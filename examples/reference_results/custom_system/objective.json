@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "frame_axes": "ZZ",
+  "constraints": [
+    {
+      "support": [
+        0,
+        1
+      ],
+      "phase": 0.7853981633974483,
+      "weight": 1.0
+    }
+  ],
+  "diagonality_weight": 1.0,
+  "unwrap": false,
+  "periodic_distance": false
+}

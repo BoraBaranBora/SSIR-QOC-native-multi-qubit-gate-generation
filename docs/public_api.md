@@ -76,6 +76,8 @@ is not maximization over arbitrary local unitaries.
 
 ## 3. Optimizer interface
 
+For a production CRAB/CMA-ES run, attach an `OptimizationConfig` to `ControlProblem` and call `problem.optimize(seed=11)`. See [configured optimization](configured_optimization.md). The following legacy explicit-vector interface remains supported.
+
 ```python
 result = problem.optimize(initial_controls, bounds,
                           optimizer="pattern_search", max_evaluations=500)
@@ -88,10 +90,7 @@ optimizer. For an external optimizer, pass a callable accepting
 `(problem, initial_controls, bounds, **kwargs)`; that adapter owns its
 own result type, physical constraints and budget semantics. For QuOCS,
 `make_quocs_fom(problem)` provides the optional FoM adapter; the caller
-must supply its pulse parameterization and algorithm configuration. No
-implicit `optimizer="cmaes"` is provided, since a meaningful dCRAB setup
-needs model-specific control settings. The NV publication CLI already
-has the complete validated dCRAB/CMA-ES configuration.
+must supply its pulse parameterization and algorithm configuration. An unconfigured problem does not implicitly infer a CMA-ES parametrization. The configured API and the NV publication CLI share the numerical engine.
 
 ## 4. NV publication use case
 

@@ -1,0 +1,36 @@
+{
+  "objective": 5.964176227978025e-10,
+  "interaction_objective": 1.223221524071505e-11,
+  "diagonality_error": 5.841854075570874e-10,
+  "support_cost_terms": {
+    "(0, 1)": 1.223221524071505e-11
+  },
+  "support_distances": {
+    "(0, 1)": 2.473075184861173e-06
+  },
+  "terminal_supports": {
+    "()": 1.1102230246251565e-16,
+    "(0,)": -1.0092700228770393,
+    "(1,)": 8.881784197001252e-16,
+    "(0, 1)": 0.7854006364726331
+  },
+  "terminal_diagonal_return_amplitudes": [
+    0.9999999999320591,
+    0.9999999994837535,
+    0.9999999999320611,
+    0.9999999994837541
+  ],
+  "coefficients": [
+    1.1102230246251565e-16,
+    8.881784197001252e-16,
+    -1.0092700228770393,
+    0.7854006364726331
+  ],
+  "survival": 0.9999999999999996,
+  "leakage": 4.440892098500626e-16,
+  "unitarity_error": 4.422739427843976e-30,
+  "minimum_diagonal_return_amplitude": 0.9999999994837535,
+  "minimum_terminal_diagonal_return_amplitude": 0.9999999994837535,
+  "all_sampled_diagonal_phases_defined": true,
+  "representative_fidelity": 0.999999999409698
+}

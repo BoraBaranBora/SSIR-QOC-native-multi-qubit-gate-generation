@@ -91,6 +91,38 @@ class SupportObjective:
                     constraints[s] = constraint
         return cls(frame, constraints, **kwargs)
 
+    def to_dict(self):
+        return {
+            'schema_version': 1, 'frame_axes': self.frame.axes,
+            'constraints': [dict(support=[int(i) for i in s], phase=float(c.phase), weight=float(c.weight))
+                            for s, c in self.constraints.items()],
+            'diagonality_weight': float(self.diagonality_weight),
+            'unwrap': bool(self.unwrap), 'periodic_distance': bool(self.periodic_distance),
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        data = dict(data)
+        if data.pop('schema_version', None) != 1:
+            raise ValueError('Unsupported objective schema')
+        frame = LocalFrame(data.pop('frame_axes'))
+        rows = data.pop('constraints')
+        constraints = {tuple(r['support']): Constraint(r['phase'], r['weight']) for r in rows}
+        if len(constraints) != len(rows):
+            raise ValueError('Duplicate constrained support')
+        return cls(frame, constraints, **data)
+
+    def save(self, path):
+        import json
+        from pathlib import Path
+        Path(path).write_text(json.dumps(self.to_dict(), indent=2, allow_nan=False)+'\n', encoding='utf-8')
+
+    @classmethod
+    def load(cls, path):
+        import json
+        from pathlib import Path
+        return cls.from_dict(json.loads(Path(path).read_text(encoding='utf-8')))
+
     def evaluate(self, propagator, *, target_phases=None, correct_local=()):
         """Evaluate once; optionally include an explicit representative fidelity.
 

@@ -13,10 +13,15 @@ from .objective import SupportObjective
 class ControlProblem:
     objective: SupportObjective
     propagate: object
+    config: object = None
 
     def __post_init__(self):
         if not isinstance(self.objective, SupportObjective) or not callable(self.propagate):
             raise TypeError('Expected SupportObjective and callable propagator')
+        if self.config is not None:
+            from ..optimization.config import OptimizationConfig
+            if not isinstance(self.config, OptimizationConfig):
+                raise TypeError('Expected OptimizationConfig')
 
     def evaluate(self, *args, **kwargs):
         result = self.objective.evaluate(self.propagate(*args, **kwargs))
@@ -28,19 +33,24 @@ class ControlProblem:
         return float(self.evaluate(*args, **kwargs)['objective'])
 
 
-    def optimize(self, initial_controls, bounds, *, optimizer="pattern_search", **kwargs):
-        """Run the bounded reference search, or an explicitly supplied adapter.
+    def optimize(self, initial_controls=None, bounds=None, *, optimizer=None, **kwargs):
+        """Execute a configured CRAB/CMA-ES run or the legacy reference interface.
 
-        A callable optimizer receives (problem, initial_controls, bounds,
-        **kwargs). Its result and budget semantics are its own contract.
-        QuOCS users should supply their own parameterization/configuration via
-        make_quocs_fom; this method does not invent a dCRAB configuration.
+        Configured propagators receive (pulse_mhz, bin_edges_us, carrier_mhz).
+        Old explicit-vector pattern search and callable adapters remain supported.
         """
+        if self.config is not None and optimizer in (None, 'cmaes'):
+            if initial_controls is not None or bounds is not None:
+                raise TypeError('Configured optimization takes its bounds from config')
+            from ..optimization.api import optimize_configured
+            return optimize_configured(self, **kwargs)
+        if optimizer is None:
+            optimizer = 'pattern_search'
         if callable(optimizer):
             return optimizer(self, initial_controls, bounds, **kwargs)
-        if optimizer == "pattern_search":
+        if optimizer == 'pattern_search':
             return bounded_pattern_search(self, initial_controls, bounds, **kwargs)
-        raise ValueError('Unknown optimizer; use pattern_search, a callable, or make_quocs_fom for QuOCS')
+        raise ValueError('Unknown optimizer; use a configured CMA-ES run, pattern_search, or a callable')
 
 
 @dataclass(frozen=True)

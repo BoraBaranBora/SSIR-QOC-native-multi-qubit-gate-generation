@@ -1,5 +1,7 @@
 # General SSIR-QOC control interface
 
+For the high-level configured CRAB/CMA-ES API, see [configured optimization](configured_optimization.md). The lower-level interfaces below remain supported.
+
 The general mathematical core and control API have no fixed logical qubit
 number or NV dependency. Supply a `SupportObjective` and a model-specific
 callable returning the physical logical block or a sampled trajectory.

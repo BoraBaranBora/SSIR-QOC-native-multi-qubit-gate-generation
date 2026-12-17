@@ -15,3 +15,9 @@ __all__ = [
     'PiecewiseConstantHamiltonian', 'dimension', 'supports', 'support_mask',
     'decompose', 'reconstruct', 'coefficient_vector', 'as_support_dict', 'computational_phases',
 ]
+
+from .optimization.config import OptimizationConfig
+__all__ += ['OptimizationConfig']
+
+from .optimization.api import OptimizationResult
+__all__ += ['OptimizationResult']

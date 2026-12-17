@@ -1,6 +1,5 @@
 import math
 import numpy as np
-from ..models.nv import hamiltonian as nv
 
 def tukey_window(n: int, alpha: float = 0.15) -> np.ndarray:
     x = (np.arange(n, dtype=float) + 0.5) / n
@@ -37,6 +36,7 @@ def tukey_window(n: int, alpha: float = 0.15) -> np.ndarray:
     return window
 
 def rabi_mhz_to_field_ut(max_rabi_mhz: float) -> float:
+    from ..models.nv import hamiltonian as nv
     value = float(max_rabi_mhz)
     if value <= 0.0:
         raise ValueError("--max-rabi-mhz must be positive.")

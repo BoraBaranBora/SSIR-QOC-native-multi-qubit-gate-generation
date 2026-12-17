@@ -86,3 +86,20 @@ def evaluate_publication(propagator, gate, objective):
 assert GATES['ZZIZ']=='ABD' and GATES['ZIZZ']=='ACD'
 assert 'XZIZ' not in GATES and 'XIZZ' not in GATES
 GATES.update({'XZIZ':'ABD','XIZZ':'ACD'})
+
+
+def publication_propagator():
+    """Original publication physical model, with the exact native-unit bridge.
+
+    This configures global NV register state; use separate processes for runs
+    with different NV registers, just as in v1.0.1.
+    """
+    from .register import configure_logical_n_g_k2, spectrum_center_detuning
+    from .propagation import NVPropagator
+    from ...optimization.pulse import rabi_mhz_to_field_ut
+    from ...optimization.conventions import NativeControlAdapter
+    configure_logical_n_g_k2()
+    model = NVPropagator(include_eC_mod=True)
+    return NativeControlAdapter(model.propagate, rabi_mhz_to_field_ut,
+                                spectrum_center_detuning(1),
+                                'nv_first_order_mean_corrected_n14_v1')
